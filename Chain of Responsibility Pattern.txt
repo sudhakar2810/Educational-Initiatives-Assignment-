@@ -1,0 +1,36 @@
+abstract class Handler {
+    protected Handler next;
+    public void setNext(Handler next) { this.next = next; }
+    public abstract void handle(String request);
+}
+
+class Manager extends Handler {
+    public void handle(String request) {
+        if (request.equals("leave")) {
+            System.out.println("Manager approved leave.");
+        } else if (next != null) {
+            next.handle(request);
+        }
+    }
+}
+
+class Director extends Handler {
+    public void handle(String request) {
+        if (request.equals("budget")) {
+            System.out.println("Director approved budget.");
+        } else if (next != null) {
+            next.handle(request);
+        }
+    }
+}
+
+public class ChainOfResponsibilityDemo {
+    public static void main(String[] args) {
+        Handler manager = new Manager();
+        Handler director = new Director();
+        manager.setNext(director);
+
+        manager.handle("leave");
+        manager.handle("budget");
+    }
+}

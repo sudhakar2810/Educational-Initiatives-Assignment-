@@ -1,0 +1,35 @@
+// Step 1: Prototype Interface
+interface Prototype {
+    Prototype clone();
+}
+
+// Step 2: Concrete Class implementing Prototype
+class Document implements Prototype {
+    private String title;
+    private String content;
+
+    public Document(String title, String content) {
+        this.title = title;
+        this.content = content;
+    }
+
+    // Implement clone method
+    public Prototype clone() {
+        return new Document(this.title, this.content);
+    }
+
+    public void showDocument() {
+        System.out.println("Title: " + title + " | Content: " + content);
+    }
+}
+
+// Step 3: Demo
+public class PrototypePatternDemo {
+    public static void main(String[] args) {
+        Document original = new Document("Design Patterns", "Prototype Pattern Example");
+        Document copy = (Document) original.clone();
+
+        original.showDocument();
+        copy.showDocument();
+    }
+}
